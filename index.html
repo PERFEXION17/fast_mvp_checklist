@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>My Store 4 Life — Fast MVP Checklist</title>
+  </head>
+  <body>
+    <header>
+      <h1>My Store 4 Life — Fast MVP Checklist</h1>
+      <p>
+        Interactive checklist to launch a quick, no-backend MVP store using
+        payment links or hosted carts.
+      </p>
+    </header>
+
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="progress">
+          <div class="bar" aria-hidden><i id="bar-fill"></i></div>
+          <div class="pct" id="progress-pct">0%</div>
+        </div>
+        <div class="controls">
+          <button id="check-all">Check all visible</button>
+          <button class="secondary" id="uncheck-all">Uncheck all</button>
+          <button class="secondary" id="reset">Reset progress</button>
+          <button id="export">Export progress</button>
+        </div>
+      </div>
+
+      <!-- Section: Plan & Scope -->
+      <section class="card" id="s-plan">
+        <h2>1. Plan &amp; Scope</h2>
+        <p class="meta">
+          Decide the smallest, sellable version of the store. (Estimated: 1–2
+          hours)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-scope-products" type="checkbox" />
+          <label for="t-scope-products"
+            >Choose 6–12 best-selling products (names &amp; one-line
+            descriptions)</label
+          >
+          <div class="time">~30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-scope-shipping" type="checkbox" />
+          <label for="t-scope-shipping"
+            >Decide shipping coverage &amp; rates (local/city rates) and
+            handling time</label
+          >
+          <div class="time">~20m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-scope-policy" type="checkbox" />
+          <label for="t-scope-policy"
+            >Write return/refund policy, privacy contact email and store
+            phone/WhatsApp</label
+          >
+          <div class="time">~30m</div>
+        </div>
+
+        <div class="notes">
+          <small>Notes for this section</small>
+          <textarea
+            id="notes-plan"
+            class="section-notes"
+            placeholder="Example: Start with bras and boxers for local delivery"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Product content & assets -->
+      <section class="card" id="s-assets">
+        <h2>2. Product content &amp; assets</h2>
+        <p class="meta">
+          Prepare all product information and optimized images. (Estimated: 2–4
+          hours)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-assets-list" type="checkbox" />
+          <label for="t-assets-list"
+            >Create product list (SKU, title, short description, price,
+            sizes/variants)</label
+          >
+          <div class="time">~30–60m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-assets-images" type="checkbox" />
+          <label for="t-assets-images"
+            >Take &amp; edit 1–3 images per product; export web-optimised
+            JPG/WEBP (keep originals)</label
+          >
+          <div class="time">~60–120m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-assets-prices" type="checkbox" />
+          <label for="t-assets-prices"
+            >Set product prices and store them in a simple CSV / Google
+            Sheet</label
+          >
+          <div class="time">~20m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-assets-datafile" type="checkbox" />
+          <label for="t-assets-datafile"
+            >Create a single `products.json` or Google Sheet with all product
+            metadata</label
+          >
+          <div class="time">~20m</div>
+        </div>
+
+        <div class="notes">
+          <small>Notes for this section</small>
+          <textarea
+            id="notes-assets"
+            class="section-notes"
+            placeholder="Example: product ids -> bra-001, boxer-002"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Static site setup -->
+      <section class="card" id="s-site">
+        <h2>3. Static site (HTML/CSS) — build product & listing pages</h2>
+        <p class="meta">
+          Use your existing HTML/CSS skills. Keep it minimal and mobile-first.
+          (Estimated: 3–6 hours)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-site-repo" type="checkbox" />
+          <label for="t-site-repo"
+            >Create GitHub repo and local project scaffold (index.html,
+            styles.css, images/)</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-site-listing" type="checkbox" />
+          <label for="t-site-listing"
+            >Build a product listing page (grid of product cards)</label
+          >
+          <div class="time">~60–90m</div>
+        </div>
+
+        <div class="task">
+          <input
+            class="task-checkbox"
+            id="t-site-productpages"
+            type="checkbox"
+          />
+          <label for="t-site-productpages"
+            >Create product detail pages (image, description, sizes, price, Buy
+            button)</label
+          >
+          <div class="time">~60–120m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-site-access" type="checkbox" />
+          <label for="t-site-access"
+            >Add basic accessibility: alt text, labels, focus states, keyboard
+            nav</label
+          >
+          <div class="time">~30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-site-seo" type="checkbox" />
+          <label for="t-site-seo"
+            >Add meta tags (title, description), Open Graph tags for
+            sharing</label
+          >
+          <div class="time">~20m</div>
+        </div>
+
+        <div class="notes">
+          <small>Quick Buy button (example):</small>
+          <textarea class="section-notes" id="notes-site">
+&lt;a class="buy-btn" href="YOUR_PAYMENT_LINK" target="_blank" rel="noopener"&gt;Buy now&lt;/a&gt;</textarea
+          >
+        </div>
+      </section>
+
+      <!-- Section: Payment links (Stripe / Paystack / Flutterwave) -->
+      <section class="card" id="s-payments">
+        <h2>4. Payment links (no backend)</h2>
+        <p class="meta">
+          Create hosted payment links for each product. Use Stripe (global) or
+          Paystack / Flutterwave (Nigeria). (Estimated: 1–2 hours)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-pay-account" type="checkbox" />
+          <label for="t-pay-account"
+            >Create account and complete verification on your chosen provider
+            (Stripe / Paystack / Flutterwave)</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-pay-products" type="checkbox" />
+          <label for="t-pay-products"
+            >Create product entries (name, price) in provider dashboard</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-pay-links" type="checkbox" />
+          <label for="t-pay-links"
+            >Generate a Payment Link for each product and enable shipping &amp;
+            buyer email collection</label
+          >
+          <div class="time">~20–40m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-pay-test" type="checkbox" />
+          <label for="t-pay-test"
+            >Test payment links using test/sandbox mode and verify notification
+            emails</label
+          >
+          <div class="time">~20–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-pay-addlinks" type="checkbox" />
+          <label for="t-pay-addlinks"
+            >Add the payment link to each product page "Buy" button</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="notes">
+          <small>Notes for payment provider steps</small>
+          <textarea
+            id="notes-payments"
+            class="section-notes"
+            placeholder="Example: Stripe link for bra-001 -> https://buy.stripe.com/... "
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Order capture & communication -->
+      <section class="card" id="s-orders">
+        <h2>5. Order capture &amp; customer communication</h2>
+        <p class="meta">
+          How you'll receive and manage orders for now. (Estimated: 30–60
+          minutes)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-ord-notifs" type="checkbox" />
+          <label for="t-ord-notifs"
+            >Enable order notifications in payment dashboard (email/webhooks as
+            available)</label
+          >
+          <div class="time">~10–15m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-ord-email" type="checkbox" />
+          <label for="t-ord-email"
+            >Set up a dedicated store email (Gmail or business) and link
+            forwarding to your phone/WhatsApp</label
+          >
+          <div class="time">~15–20m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-ord-extra" type="checkbox" />
+          <label for="t-ord-extra"
+            >Optional: create a short Google Form for extra details (size
+            confirmation) and include link in payment flow</label
+          >
+          <div class="time">~10–15m</div>
+        </div>
+
+        <div class="notes">
+          <small>Fulfillment notes</small>
+          <textarea
+            id="notes-orders"
+            class="section-notes"
+            placeholder="Example: Pack orders every Mon/Wed/Fri; local courier -> GIG Logistics"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Hosting & domain -->
+      <section class="card" id="s-host">
+        <h2>6. Host &amp; Domain</h2>
+        <p class="meta">
+          Deploy your static site and connect your domain. (Estimated: 30–60
+          minutes)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-host-git" type="checkbox" />
+          <label for="t-host-git"
+            >Push site to GitHub (create repo, push main branch)</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-host-deploy" type="checkbox" />
+          <label for="t-host-deploy"
+            >Connect repo to Netlify / Vercel / GitHub Pages and deploy
+            site</label
+          >
+          <div class="time">~10–20m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-host-domain" type="checkbox" />
+          <label for="t-host-domain"
+            >Point domain DNS to host, enable HTTPS/SSL</label
+          >
+          <div class="time">~20–30m</div>
+        </div>
+
+        <div class="notes">
+          <small>Host notes</small>
+          <textarea
+            id="notes-host"
+            class="section-notes"
+            placeholder="Example: Domain -> mystore4life.com; provider -> Namecheap"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Test -->
+      <section class="card" id="s-test">
+        <h2>7. Testing (critical)</h2>
+        <p class="meta">
+          Do full end-to-end tests before you tell anyone. (Estimated: 1–2
+          hours)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-test-purchase" type="checkbox" />
+          <label for="t-test-purchase"
+            >Complete a test purchase (sandbox) for 3 product types and confirm
+            notifications</label
+          >
+          <div class="time">~20–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-test-mobile" type="checkbox" />
+          <label for="t-test-mobile"
+            >Test the entire flow on mobile (different screen sizes)</label
+          >
+          <div class="time">~15–20m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-test-links" type="checkbox" />
+          <label for="t-test-links"
+            >Check all links, images and forms; fix 404s</label
+          >
+          <div class="time">~10m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-test-access" type="checkbox" />
+          <label for="t-test-access"
+            >Quick accessibility check (alt text, color contrast, tab
+            navigation)</label
+          >
+          <div class="time">~15m</div>
+        </div>
+
+        <div class="notes">
+          <small>Test notes</small>
+          <textarea
+            id="notes-test"
+            class="section-notes"
+            placeholder="Example: Use Stripe test mode; test card details in docs"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Launch -->
+      <section class="card" id="s-launch">
+        <h2>8. Launch checklist</h2>
+        <p class="meta">
+          Final pre-launch items and promotional steps. (Estimated: 1–2 hours)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-launch-legal" type="checkbox" />
+          <label for="t-launch-legal"
+            >Add Privacy Policy, Terms of Sale and Contact page</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="task">
+          <input
+            class="task-checkbox"
+            id="t-launch-analytics"
+            type="checkbox"
+          />
+          <label for="t-launch-analytics"
+            >Install analytics (Google Analytics / basic traffic
+            monitoring)</label
+          >
+          <div class="time">~10–20m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-launch-soft" type="checkbox" />
+          <label for="t-launch-soft"
+            >Soft launch: share with friends/family for initial orders &
+            feedback</label
+          >
+          <div class="time">~30–60m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-launch-official" type="checkbox" />
+          <label for="t-launch-official"
+            >Official launch: social posts, WhatsApp broadcast, and email to
+            contacts</label
+          >
+          <div class="time">~30–60m</div>
+        </div>
+
+        <div class="notes">
+          <small>Launch notes</small>
+          <textarea
+            id="notes-launch"
+            class="section-notes"
+            placeholder="Example: Launch date -> 2025-08-20; Instagram post ready"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Post-launch operations -->
+      <section class="card" id="s-post">
+        <h2>9. Post-launch operations</h2>
+        <p class="meta">
+          Make sure you can keep promises: pack, ship, reply. (Ongoing)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-post-fulfill" type="checkbox" />
+          <label for="t-post-fulfill"
+            >Document order fulfilment process (who packs, when, which
+            courier)</label
+          >
+          <div class="time">~20–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-post-inv" type="checkbox" />
+          <label for="t-post-inv"
+            >Set simple inventory tracking (Google Sheet / Airtable)</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-post-support" type="checkbox" />
+          <label for="t-post-support"
+            >Create canned responses for common customer messages</label
+          >
+          <div class="time">~15–30m</div>
+        </div>
+
+        <div class="notes">
+          <small>Operations notes</small>
+          <textarea
+            id="notes-post"
+            class="section-notes"
+            placeholder="Example: Courier -> Local courier name, cost per parcel"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Section: Future upgrades -->
+      <section class="card" id="s-future">
+        <h2>10. Future upgrades (when you have time)</h2>
+        <p class="meta">
+          Plan the migration path from payment-links to a full cart/backend.
+          (Later)
+        </p>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-future-snip" type="checkbox" />
+          <label for="t-future-snip"
+            >Evaluate Snipcart / Shopify Buy Button if you want a hosted cart
+            soon</label
+          >
+          <div class="time">~30–60m</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-future-learnjs" type="checkbox" />
+          <label for="t-future-learnjs"
+            >Start basic JS learning path (DOM, events, localStorage) to build
+            your own cart</label
+          >
+          <div class="time">~variable</div>
+        </div>
+
+        <div class="task">
+          <input class="task-checkbox" id="t-future-backend" type="checkbox" />
+          <label for="t-future-backend"
+            >Plan for a tiny backend (serverless function) to create a Stripe
+            Checkout session from cart</label
+          >
+          <div class="time">~variable</div>
+        </div>
+
+        <div class="notes">
+          <small>Future notes</small>
+          <textarea
+            id="notes-future"
+            class="section-notes"
+            placeholder="Example: Move to Snipcart once >30 orders/week"
+          ></textarea>
+        </div>
+      </section>
+
+      <footer>
+        Tip: the checklist saves automatically in your browser. Use
+        <strong>Export progress</strong> to save a copy.
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
